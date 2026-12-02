@@ -15,7 +15,7 @@ import {
 } from "./gleam.mjs";
 import * as $limits from "./limits.mjs";
 import * as $shape from "./shape.mjs";
-import { Arc, Circle, ColorShape, Line, Path, Point, QuadBezier } from "./shape.mjs";
+import { Arc, Circle, ColorShape, Line, Path, Point, QuadBezier, RoseCurve } from "./shape.mjs";
 
 function clamp(val, low, high) {
   let $ = val < low;
@@ -250,24 +250,51 @@ function to_shape(v) {
               let $5 = $2.head;
               if ($5 instanceof VInt) {
                 let $6 = $3.head;
-                if ($6 instanceof VInt && v.tag === "Arc") {
-                  let center = $.head;
-                  let radius = $4[0];
-                  let start_deg = $5[0];
-                  let end_deg = $6[0];
-                  return $result.try$(
-                    to_point(center),
-                    (c) => {
-                      return new Ok(
-                        new Arc(
-                          c,
-                          $int.to_float(radius),
-                          $int.to_float(start_deg),
-                          $int.to_float(end_deg),
-                        ),
-                      );
-                    },
-                  );
+                if ($6 instanceof VInt) {
+                  let $7 = v.tag;
+                  if ($7 === "Arc") {
+                    let center = $.head;
+                    let radius = $4[0];
+                    let start_deg = $5[0];
+                    let end_deg = $6[0];
+                    return $result.try$(
+                      to_point(center),
+                      (c) => {
+                        return new Ok(
+                          new Arc(
+                            c,
+                            $int.to_float(radius),
+                            $int.to_float(start_deg),
+                            $int.to_float(end_deg),
+                          ),
+                        );
+                      },
+                    );
+                  } else if ($7 === "RoseCurve") {
+                    let center = $.head;
+                    let radius = $4[0];
+                    let petals = $5[0];
+                    let turns = $6[0];
+                    return $result.try$(
+                      to_point(center),
+                      (c) => {
+                        return new Ok(
+                          new RoseCurve(
+                            c,
+                            $int.to_float(radius),
+                            $int.to_float(petals),
+                            $int.to_float(turns),
+                          ),
+                        );
+                      },
+                    );
+                  } else {
+                    return new Error(
+                      new BadDrawing(
+                        "a Path's shape must be a recognized shape",
+                      ),
+                    );
+                  }
                 } else {
                   return new Error(
                     new BadDrawing("a Path's shape must be a recognized shape"),

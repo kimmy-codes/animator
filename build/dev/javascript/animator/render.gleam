@@ -5,6 +5,7 @@ import gleam/int
 import gleam/list
 import shape.{
   type Path, type Point, Arc, Circle, ColorShape, Line, Point, QuadBezier,
+  RoseCurve,
 }
 
 /// One path as canvas.mjs setDrawing consumes it (field by field): the
@@ -23,22 +24,12 @@ pub type RenderPath {
 
 // ── The canvas (canvas.mjs) ───────────────────────────────────────────────────
 
-/// Replace the drawing being animated in the page's
-/// `<canvas id="animation-canvas">` element. If that element doesn't appear within
-/// about 10 seconds, this logs an error to the browser console. This keeps the
-/// current time, so a drawing that replaces a finished one appears complete. To
-/// animate it from the start, also call reset_clock.
 @external(javascript, "./canvas.mjs", "setDrawing")
 pub fn set_drawing(paths: List(RenderPath)) -> Nil
 
-/// Set the animation's speed, as a multiple of its normal speed: 1.0 is normal and
-/// is where it starts, 0.0 pauses, and a negative rate plays it backward.
-/// Time stops at the start of the drawing and when its last path finishes, so
-/// playing a finished drawing again takes a call to reset_clock.
 @external(javascript, "./canvas.mjs", "setSpeed")
 pub fn set_speed(rate: Float) -> Nil
 
-/// Jump the animation back to its start, where the canvas is empty.
 @external(javascript, "./canvas.mjs", "resetClock")
 pub fn reset_clock() -> Nil
 
@@ -73,6 +64,14 @@ fn render_shape(
       )
     QuadBezier(a, c, b) ->
       RenderPath(bezier_points(a, c, b, 40), thickness, color, start, end)
+    RoseCurve(center, radius, petals, turns) ->
+      RenderPath(
+        rose_points(center, radius, petals, turns, 240),
+        thickness,
+        color,
+        start,
+        end,
+      )
     ColorShape(inner, custom_color) ->
       render_shape(inner, thickness, custom_color, start, end)
   }
@@ -109,6 +108,22 @@ fn bezier_points(p0: Point, p1: Point, p2: Point, steps: Int) -> List(Point) {
     let x = u *. u *. p0.x +. 2.0 *. u *. t *. p1.x +. t *. t *. p2.x
     let y = u *. u *. p0.y +. 2.0 *. u *. t *. p1.y +. t *. t *. p2.y
     Point(x, y)
+  })
+}
+
+fn rose_points(
+  center: Point,
+  radius: Float,
+  petals: Float,
+  turns: Float,
+  steps: Int,
+) -> List(Point) {
+  let max_theta = turns *. 6.283185307179586
+  range(0, steps)
+  |> list.map(fn(i) {
+    let theta = max_theta *. int.to_float(i) /. int.to_float(steps)
+    let r = radius *. cos(petals *. theta)
+    Point(center.x +. r *. cos(theta), center.y +. r *. sin(theta))
   })
 }
 

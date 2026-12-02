@@ -368,43 +368,55 @@ export const constructors = /* @__PURE__ */ listPrepend(
           ],
           listPrepend(
             [
-              "RGB",
+              "RoseCurve",
               /* @__PURE__ */ listPrepend(
-                "r",
-                listPrepend("g", listPrepend("b", $List$Empty$const)),
+                "center",
+                listPrepend(
+                  "radius",
+                  listPrepend("petals", listPrepend("turns", $List$Empty$const)),
+                ),
               ),
             ],
             listPrepend(
               [
-                "HSL",
+                "RGB",
                 /* @__PURE__ */ listPrepend(
-                  "h",
-                  listPrepend("s", listPrepend("l", $List$Empty$const)),
+                  "r",
+                  listPrepend("g", listPrepend("b", $List$Empty$const)),
                 ),
               ],
               listPrepend(
                 [
-                  "ColorShape",
+                  "HSL",
                   /* @__PURE__ */ listPrepend(
-                    "shape",
-                    listPrepend("color", $List$Empty$const),
+                    "h",
+                    listPrepend("s", listPrepend("l", $List$Empty$const)),
                   ),
                 ],
                 listPrepend(
                   [
-                    "Path",
+                    "ColorShape",
                     /* @__PURE__ */ listPrepend(
                       "shape",
-                      listPrepend(
-                        "start",
-                        listPrepend(
-                          "end",
-                          listPrepend("thickness", $List$Empty$const),
-                        ),
-                      ),
+                      listPrepend("color", $List$Empty$const),
                     ),
                   ],
-                  $List$Empty$const,
+                  listPrepend(
+                    [
+                      "Path",
+                      /* @__PURE__ */ listPrepend(
+                        "shape",
+                        listPrepend(
+                          "start",
+                          listPrepend(
+                            "end",
+                            listPrepend("thickness", $List$Empty$const),
+                          ),
+                        ),
+                      ),
+                    ],
+                    $List$Empty$const,
+                  ),
                 ),
               ),
             ),

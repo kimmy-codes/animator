@@ -82,6 +82,27 @@ export const Shape$QuadBezier$1 = (value) => value.control;
 export const Shape$QuadBezier$end = (value) => value.end;
 export const Shape$QuadBezier$2 = (value) => value.end;
 
+export class RoseCurve extends $CustomType {
+  constructor(center, radius, petals, turns) {
+    super();
+    this.center = center;
+    this.radius = radius;
+    this.petals = petals;
+    this.turns = turns;
+  }
+}
+export const Shape$RoseCurve = (center, radius, petals, turns) =>
+  new RoseCurve(center, radius, petals, turns);
+export const Shape$isRoseCurve = (value) => value instanceof RoseCurve;
+export const Shape$RoseCurve$center = (value) => value.center;
+export const Shape$RoseCurve$0 = (value) => value.center;
+export const Shape$RoseCurve$radius = (value) => value.radius;
+export const Shape$RoseCurve$1 = (value) => value.radius;
+export const Shape$RoseCurve$petals = (value) => value.petals;
+export const Shape$RoseCurve$2 = (value) => value.petals;
+export const Shape$RoseCurve$turns = (value) => value.turns;
+export const Shape$RoseCurve$3 = (value) => value.turns;
+
 export class ColorShape extends $CustomType {
   constructor(inner, color) {
     super();

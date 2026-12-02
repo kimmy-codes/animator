@@ -11,7 +11,7 @@ import gleam/result
 import limits
 import shape.{
   type Path, type Point, type Shape, Arc, Circle, ColorShape, Line, Path, Point,
-  QuadBezier,
+  QuadBezier, RoseCurve,
 }
 
 /// Call the program's draw function on shape_slider, returning its list of
@@ -71,6 +71,15 @@ fn to_shape(v: Value) -> Result(Shape, EvalError) {
       use c <- result.try(to_point(control))
       use b <- result.try(to_point(end))
       Ok(QuadBezier(a, c, b))
+    }
+    VData("RoseCurve", [center, VInt(radius), VInt(petals), VInt(turns)]) -> {
+      use c <- result.try(to_point(center))
+      Ok(RoseCurve(
+        c,
+        int.to_float(radius),
+        int.to_float(petals),
+        int.to_float(turns),
+      ))
     }
     VData("ColorShape", [inner, color_val]) -> {
       use s <- result.try(to_shape(inner))

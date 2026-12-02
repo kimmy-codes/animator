@@ -33,6 +33,7 @@ pub const constructors: List(Constructor) = [
   #("Circle", ["center", "radius"]),
   #("Arc", ["center", "radius", "start_deg", "end_deg"]),
   #("QuadBezier", ["start", "control", "end"]),
+  #("RoseCurve", ["center", "radius", "petals", "turns"]),
   #("RGB", ["r", "g", "b"]),
   #("HSL", ["h", "s", "l"]),
   #("ColorShape", ["shape", "color"]),

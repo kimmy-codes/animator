@@ -14,6 +14,7 @@ pub type Shape {
   Circle(center: Point, radius: Float)
   Arc(center: Point, radius: Float, start_deg: Float, end_deg: Float)
   QuadBezier(start: Point, control: Point, end: Point)
+  RoseCurve(center: Point, radius: Float, petals: Float, turns: Float)
   ColorShape(inner: Shape, color: String)
 }
 
